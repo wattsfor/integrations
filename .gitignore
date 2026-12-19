@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.ow_admin.json
+*.key
+.env

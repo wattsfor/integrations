@@ -1,0 +1,23 @@
+# LiteLLM proxy config with the Wattsfor.AI guardrail. Put wattsfor_guardrail.py in the same folder as this file.
+#   export WATTSFOR_API_KEY=vk_live_...      # from https://wattsfor.ai/register (1,000 checks free)
+#   litellm --config config.yaml
+model_list:
+  - model_name: my-model
+    litellm_params:
+      model: openai/my-model            # your own endpoint
+      api_base: http://localhost:8000/v1
+      api_key: none
+
+guardrails:
+  - guardrail_name: wattsfor
+    litellm_params:
+      guardrail: wattsfor_guardrail.WattsforGuardrail
+      mode: [pre_call, post_call]       # pre_call: check the prompt; post_call: check the (non-streamed) answer. during_call is not supported.
+      default_on: true                  # run on every request; false = only when a request names guardrails: ["wattsfor"]
+      api_key: os.environ/WATTSFOR_API_KEY
+      # api_base: https://api.wattsfor.ai   # default
+      # timeout: 5                          # seconds per check
+      # fail_open: false                    # default is CLOSED: if the check cannot be done, the request is refused (503)
+      # scan_scope: last_user               # last_user (default, cheapest) | conversation (every text message, billed each turn)
+      # sensitivity: standard               # standard | strict (strict also blocks what the gate calls "controversial")
+      # depth: standard                     # standard | deep | exhaustive | long_context | long_context_fast
