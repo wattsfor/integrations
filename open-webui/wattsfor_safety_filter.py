@@ -2,6 +2,8 @@
 title: Wattsfor.AI Safety Gate
 author: Wattsfor.AI
 author_url: https://wattsfor.ai
+git_url: https://github.com/wattsfor/integrations
+license: MIT
 version: 0.1.0
 description: Checks every user message with the Wattsfor.AI safety gate (EU-hosted, no prompt text stored) before the model is called, and stops the turn when the message is blocked.
 """
